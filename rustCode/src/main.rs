@@ -1,78 +1,176 @@
-fn main() {
-    println!("Hello, world!");
-    let list = [1,2,3,4,5];
-    print!("{}",median(&list));
+/**
+ * Authors: Hudson Boothby, Dany, Brian Womack
+ * 
+ * Project: Rust Numerical Analyzer
+ * 
+ * Purpose:  This project will take 100,000 integers as an input from a file, numbers.txt
+ *              and return the integers sorted with the min, max, mean, mode, median,
+ *              and standard deviation
+ */
+
+//Packages Required to run
+use std::fs;
+use std::fs::File;
+use std::io::Write;
+
+
+ /**
+  * Main Function, executes upon running the program
+  */
+
+fn main() -> std::io::Result<()> {
+    let file_path = "numbers.txt";
+    let output_path = "RustOutput.txt";
+
+
+    let file_numbers_string = fs::read_to_string(file_path)
+                        .expect("Should hae been able to read the file");
+    
+    let numbers:[f64;100000] = file_numbers_string.clone().
+                                    split_whitespace()
+                                    .map(|num| num.trim().parse::<f64>().unwrap())
+                                    .collect::<Vec<_>>()
+                                    .try_into()
+                                    .unwrap();
+    
+    let sorted_numbers = sort(&numbers);
+
+
+    let mut output:File = File::create(output_path)?;
+    for i in sorted_numbers{
+        write!(output,"{}\n",i)?;
+    }
+
+    write!(output,"minimum: {}\n",min(&sorted_numbers))?;
+    write!(output,"maximum: {}\n",max(&sorted_numbers))?;
+    write!(output,"mean: {}\n", mean(&sorted_numbers))?;
+    write!(output,"median: {}\n",median(&sorted_numbers))?;
+    write!(output,"mode: {}\n",mode(&sorted_numbers))?;
+    write!(output,"standard deviation: {}\n",standard_deviation(&sorted_numbers))?;
+
+    Ok(())
+    
+
+
 }
 
 
-// Rust  median method
-fn median(array:&[i32]) -> f64{
+
+
+/**
+ * Sort function
+ * This function will input an unsorted array and sort it using an insertion sort method
+ */
+fn sort(array:&[f64]) -> [f64;100000]{
+    //TODO - implement sorting function
+    [0.0;100000]
+}
+
+
+/**
+ * Mode function
+ * This function  takes in an array of f64 and returns the mode value of the array
+ */
+fn mode(array:&[f64])-> f64{
+    let mut mode:f64 = 0.0;
+    let mut mode_count = 0;
+    let mut count = 0;
+
+    for i in 1..array.len(){
+        if i == 0 {
+            mode = array[i];
+            mode_count = 1;
+            count = 1;
+        }
+        else if array[i] == array[i-1] {
+            count += 1;
+            if count > mode_count{
+                mode = array[i];
+                mode_count = count;
+            }
+        }
+        else {
+            count = 1;
+        }
+    }
+    mode
+}
+
+/**
+ * Median function
+ * This function takes in an array of f64 and returns the median value of the array
+ * Case 1: Empty array, returns 0
+ * Case 2: Array of length 1, returns the value
+ * Case 3: Even Length array, returns the mean of the two middle values
+ * Case 4: Odd length greater than 1, returns the exact middle value of the array
+ */
+fn median(array:&[f64]) -> f64{
     let length = array.len() as i32;
     let length = length / 2;
      if length == 0{
-          0 as f64
+          0.0
      }
      else if length == 1 {
-           array[1] as f64
+           array[1]
      }
       else if length % 2 == 0 {
         let index1 = (length / 2 - 1) as usize;
         let index2:usize = (length/2) as usize;
-            ((array[index1] + array[index2]) / 2) as f64
+            (array[index1] + array[index2]) / 2.0
       }
       else{
         let index:usize = (length/2) as usize;
-           array[index] as f64
+           array[index]
       }
 }
 
 
-// Max and min Rust
-fn max(array:&[i32]) -> i32{
+/**
+ * Max function
+ * Returns largest number in sorted array
+ */
+fn max(array:&[f64]) -> f64{
       array[(array.len()-1) as usize]
 }
 
-fn min(array:&mut [i32])-> i32{
+/**
+ * Min function
+ * returns smallest number in sorted array
+ */
+fn min(array:&[f64])-> f64{
        array[0]
 }
 
-
-// principal idea for mean is
-
-fn mean(array:&[i32]) -> f64{
-    let mut sum:i128 = 0;
-
-    for i in array{
-        sum += *i as i128;
-    }
-
-    (sum / array.len() as i128) as f64
-
-}
-
-fn average(array:&[f64]) -> f64{
-    let mut sum:f64 = 0 as f64;
+/**
+ * Mean function
+ * returns the mean average of the input array
+ */
+fn mean(array:&[f64]) -> f64{
+    let mut sum:f64 = 0.0;
 
     for i in array{
-        sum += *i as f64;
+        sum += *i;
     }
 
     sum / array.len() as f64
 
-
 }
 
-fn standard_deviation(array:&[i32]) -> f64{
-    let mean:f64 = mean(array);
+/**
+ * Standard Deviation function
+ * returns the standard deviation of the function
+ */
+fn standard_deviation(array:&[f64]) -> f64{
+    let mean_value:f64 = mean(array);
     let mut sums_squared:[f64;100000] = [0.0;100000];
 
     for i in 0..array.len(){
         let value = array[i] as f64;
-        sums_squared[i] = (value - mean)*(value-mean);
+        sums_squared[i] = (value - mean_value)*(value-mean_value);
     }
     
-    let variance = average(&sums_squared);
+    let variance = mean(&sums_squared);
 
-    variance.sqrt() as f64
+    variance.sqrt()
 
 }
