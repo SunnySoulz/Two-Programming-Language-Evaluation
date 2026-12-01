@@ -24,7 +24,7 @@ fn main() -> std::io::Result<()> {
 
 
     let file_numbers_string = fs::read_to_string(file_path)
-                        .expect("Should hae been able to read the file");
+                        .expect("Should have been able to read the file");
     
     let numbers:[f64;100000] = file_numbers_string.clone().
                                     split_whitespace()
