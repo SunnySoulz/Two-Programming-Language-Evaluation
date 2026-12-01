@@ -1,20 +1,4 @@
-
-#old median method ruby
-def median(array)
-if array.length < 2
-    return array[0]
-elsif array.length == 2
-     return (array[0]+ array[1])/2
-else 
-    final_index = array.length - 2
-    median(array[1..final_index])
- end
-end
-
-
-
-
-#Updated median method ruby
+#Median method
 def median(array)
        if array.length == 0
              return 0
@@ -28,27 +12,29 @@ def median(array)
 end
 
 
-# Max and min Ruby
+#Min method
 def min(array)
      return array[0]
 end
 
+#Max method
 def max(array)
      return array[array.length-1]
 end
 
+#Mean method
+def mean(array)
+    sum = 0
+    for a in array
+        sum += a
+    end
+    sum / array.len()
+end
 
-
-# principal idea for mean is
-Sum: i128 = 0
-
-for a in array{
-    Sum += a as i128
+#Standard deviation method
+def standard_deviation(array){
+    mean_value = mean(array)
 }
-
-Sum / array.length as double;
-
-
 # Principal idea for standard deviation is
 Mean = mean(array)
 
