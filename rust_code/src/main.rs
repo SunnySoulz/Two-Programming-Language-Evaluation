@@ -1,12 +1,12 @@
 /**
- * Authors: Hudson Boothby, Dany, Brian Womack
- * 
- * Project: Rust Numerical Analyzer
- * 
- * Purpose:  This project will take 100,000 integers as an input from a file, numbers.txt
- *              and return the integers sorted with the min, max, mean, mode, median,
- *              and standard deviation
- */
+* Authors: Hudson Boothby, Dany, Brian Womack
+* 
+* Project: Rust Numerical Analyzer
+* 
+* Purpose:  This project will take 100,000 integers as an input from a file, numbers.txt
+*              and return the integers sorted with the min, max, mean, mode, median,
+*              and standard deviation
+*/
 
 //Packages Required to run
 use std::fs;
@@ -14,57 +14,44 @@ use std::fs::File;
 use std::io::Write;
 
 
- /**
-  * Main Function, executes upon running the program
-  */
-
+/**
+* Main Function, executes upon running the program
+*/
 fn main() -> std::io::Result<()> {
     let file_path = "numbers.txt";
     let output_path = "RustOutput.txt";
-
-
     let file_numbers_string = fs::read_to_string(file_path)
                         .expect("Should have been able to read the file");
-    
     let numbers:[f64;100000] = file_numbers_string.clone().
                                     split_whitespace()
                                     .map(|num| num.trim().parse::<f64>().unwrap())
                                     .collect::<Vec<_>>()
                                     .try_into()
                                     .unwrap();
-    
     let sorted_numbers = sort(numbers);
-
-
     let mut output:File = File::create(output_path)?;
     for i in sorted_numbers{
         write!(output,"{}\n",i)?;
     }
-
     write!(output,"minimum: {}\n",min(sorted_numbers))?;
     write!(output,"maximum: {}\n",max(sorted_numbers))?;
     write!(output,"mean: {}\n", mean(numbers))?;
     write!(output,"median: {}\n",median(sorted_numbers))?;
     write!(output,"mode: {}\n",mode(numbers))?;
     write!(output,"standard deviation: {}\n",standard_deviation(numbers))?;
-
     Ok(())
-    
-
-
 }
 
 /**
  * Sort function
  * This function will input an unsorted array and sort it using an insertion sort method
  */
-fn sort(array:[f64;100000]) -> [f64;100000]{
-    let mut sorted = array.clone();
+fn sort(mut array:[f64;100000]){
+    let sorted = [0.0;100000]
+    array = sorted;
 
-    sorted[0] = 0.0;
-
-    sorted
 }
+
 
 /**
  * Mode function
@@ -74,7 +61,6 @@ fn mode(array:[f64;100000])-> f64{
     let mut mode:f64 = 0.0;
     let mut mode_count = 0;
     let mut count = 0;
-
     for i in 1..array.len(){
         if i == 0 {
             mode = array[i];
@@ -160,14 +146,10 @@ fn mean(array:[f64;100000]) -> f64{
 fn standard_deviation(array:[f64;100000]) -> f64{
     let mean_value:f64 = mean(array);
     let mut sums_squared:[f64;100000] = [0.0;100000];
-
     for i in 0..array.len(){
         let value = array[i] as f64;
         sums_squared[i] = (value - mean_value)*(value-mean_value);
     }
-    
     let variance = mean(sums_squared);
-
     variance.sqrt()
-
 }
