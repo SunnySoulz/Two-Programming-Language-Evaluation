@@ -12,6 +12,7 @@
 use std::fs;
 use std::fs::File;
 use std::io::Write;
+use std::time::Instant;
 
 
 /**
@@ -20,25 +21,29 @@ use std::io::Write;
 fn main() -> std::io::Result<()> {
     let file_path = "numbers.txt";
     let output_path = "RustOutput.txt";
-    let file_numbers_string = fs::read_to_string(file_path)
-                        .expect("Should have been able to read the file");
-    let numbers:[f64;100000] = file_numbers_string.clone().
-                                    split_whitespace()
-                                    .map(|num| num.trim().parse::<f64>().unwrap())
-                                    .collect::<Vec<_>>()
-                                    .try_into()
-                                    .unwrap();
-    let sorted_numbers = sort(numbers);
+    let file_numbers_string = fs::read_to_string(file_path).expect("Should have been able to read the file");
+
+    let mut numbers:[f64;100000] = file_numbers_string.clone().split_whitespace().map(|num| num.trim().parse::<f64>().unwrap()).collect::<Vec<_>>().try_into().unwrap();
+    
+    let start = Instant::now();
+    sort(&mut numbers);
+    
     let mut output:File = File::create(output_path)?;
-    for i in sorted_numbers{
+    
+    for i in numbers{
         write!(output,"{}\n",i)?;
     }
-    write!(output,"minimum: {}\n",min(sorted_numbers))?;
-    write!(output,"maximum: {}\n",max(sorted_numbers))?;
+    
+    write!(output,"minimum: {}\n",min(numbers))?;
+    write!(output,"maximum: {}\n",max(numbers))?;
     write!(output,"mean: {}\n", mean(numbers))?;
-    write!(output,"median: {}\n",median(sorted_numbers))?;
+    write!(output,"median: {}\n",median(numbers))?;
     write!(output,"mode: {}\n",mode(numbers))?;
     write!(output,"standard deviation: {}\n",standard_deviation(numbers))?;
+
+    let end = start.elapsed();
+    print!("Time elapsed is {} milliseconds", end.as_millis());
+    
     Ok(())
 }
 
@@ -46,11 +51,39 @@ fn main() -> std::io::Result<()> {
  * Sort function
  * This function will input an unsorted array and sort it using an insertion sort method
  */
-fn sort(mut array:[f64;100000]){
-    let sorted = [0.0;100000]
-    array = sorted;
+fn sort(array:&mut [f64]){
+    
+    if array.len() <= 1 {return}
+
+    let middle = array.len()/2;
+
+    sort(&mut array[..middle]);
+    sort(&mut array[middle..]);
+
+    let mut merged = Vec::with_capacity(array.len());
+
+    let (left,right) = array.split_at(middle);
+    let (mut i, mut j) = (0,0);
+
+    while i < left.len() && j < right.len(){
+        if left[i] <= right[j]{
+            merged.push(left[i]);
+            i +=1;
+        } else {
+            merged.push(right[j]);
+            j +=1;
+        }
+    }
+
+    merged.extend_from_slice(&left[i..]);
+    merged.extend_from_slice(&right[j..]);
+
+    array.copy_from_slice(&merged);
+
+    
 
 }
+
 
 
 /**
