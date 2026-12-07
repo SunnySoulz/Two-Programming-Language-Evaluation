@@ -166,8 +166,17 @@ def main
   stats  = compute_stats(sorted)
   t1 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
+
+  File.open("RubyOutput.txt", "w") do |file|                                    #Write to file instead of terminal
+    file.puts("read #{values.length} integers from #{input_path}")
+    file.puts(sorted)
+    file.puts(stat_lines(stats))
+    file.puts(format("computation time (sort + statistics): %.3f ms", (t1 - t0) * 1000.0))
+  end
+
+  #Kept for easy of reading, but not neccecary
   puts "read #{values.length} integers from #{input_path}"
-  puts sorted
+  #puts sorted
   puts stat_lines(stats)
   puts format("computation time (sort + statistics): %.3f ms", (t1 - t0) * 1000.0)
 end
