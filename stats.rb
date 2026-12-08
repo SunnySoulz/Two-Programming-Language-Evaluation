@@ -10,6 +10,8 @@
 # - https://www.tutorialspoint.com/ruby/index.htm
 # - https://rubyalgo.github.io/algorithms/sorting/merge-sort/
 
+#Total line count: 117
+
 
 # Input ---------------------------------------------------------------------------
 def read_numbers(path)
