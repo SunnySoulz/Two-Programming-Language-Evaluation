@@ -25,23 +25,32 @@ fn main() -> std::io::Result<()> {
 
     let mut numbers:[f64;100000] = file_numbers_string.clone().split_whitespace().map(|num| num.trim().parse::<f64>().unwrap()).collect::<Vec<_>>().try_into().unwrap();
     
-    let start = Instant::now();
+    let start = Instant::now();       //Timer start
+
     sort(&mut numbers);
     
+    let min = min(numbers);
+    let max = max(numbers);
+    let mean = mean(numbers);
+    let median = median(numbers);
+    let mode = mode(numbers);
+    let standDev = standard_deviation(numbers);
+
+    let end = start.elapsed();        //Timer End
+
     let mut output:File = File::create(output_path)?;
-    
+
     for i in numbers{
         write!(output,"{}\n",i)?;
     }
-    
-    write!(output,"minimum: {}\n",min(numbers))?;
-    write!(output,"maximum: {}\n",max(numbers))?;
-    write!(output,"mean: {}\n", mean(numbers))?;
-    write!(output,"median: {}\n",median(numbers))?;
-    write!(output,"mode: {}\n",mode(numbers))?;
-    write!(output,"standard deviation: {}\n",standard_deviation(numbers))?;
 
-    let end = start.elapsed();
+    write!(output,"minimum: {}\n",min)?;
+    write!(output,"maximum: {}\n",max)?;
+    write!(output,"mean: {}\n", mean)?;
+    write!(output,"median: {}\n",median)?;
+    write!(output,"mode: {}\n",mode)?;
+    write!(output,"standard deviation: {}\n",standDev)?;
+
     print!("Time elapsed is {} milliseconds", end.as_millis());
     
     Ok(())
