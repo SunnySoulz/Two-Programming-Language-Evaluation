@@ -10,6 +10,7 @@
 * Resources: https://rust-lang.org/learn/
 *
 * Total uncommmented lines: 112
+* File size: 7.25kb
 */
 
 //Packages Required to run
