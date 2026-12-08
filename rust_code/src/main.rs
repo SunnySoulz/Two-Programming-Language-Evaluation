@@ -7,7 +7,7 @@
 *              and return the integers sorted with the min, max, mean, mode, median,
 *              and standard deviation
 *
-* Resources: https://rust-lang.org/learn/
+* Resources: https://rust-lang.org/
 *
 * Total uncommmented lines: 112
 * File size: 7.27kb
