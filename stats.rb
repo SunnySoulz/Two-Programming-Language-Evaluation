@@ -11,7 +11,7 @@
 # - https://rubyalgo.github.io/algorithms/sorting/merge-sort/
 
 #Total line count: 117
-#Total file size: 4kb
+#Total file size: 4.02kb
 
 
 # Input ---------------------------------------------------------------------------
