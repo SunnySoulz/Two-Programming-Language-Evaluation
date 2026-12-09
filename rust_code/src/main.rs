@@ -57,7 +57,26 @@ fn main() -> std::io::Result<()> {
     let _ = stat_lines(stats, output);
     
     //Print the time elapsed during sorting and stat computations to the terminal
-    print!("Time elapsed is {} milliseconds", end.as_millis());
+    //print!("Time elapsed is {} milliseconds", end.as_millis());
+
+
+    //For Apendex   the command, the timing output, the six statistics it printed, and the first and last ten sorted values — not all hundred thousand)
+    println!("Time elapsed is {} milliseconds", end.as_millis())
+
+    println!(output,"minimum: {}",stats[0])?;
+    println!(output,"maximum: {}",stats[1])?;
+    println!(output,"mean: {}", stats[2])?;
+    println!(output,"median: {}",stats[3])?;
+    println!(output,"mode: {}",stats[4])?;
+    println!(output,"standard deviation: {}",stats[5])?;
+
+    for i in 0...10{
+        println!(numbers[i])
+    }
+
+    for i in 0...10{
+        println!(numbers[(numbers.length-1)-i])
+    }
     
     //Required line to return a std::io::Result<()>  as needed for using files
     Ok(())
