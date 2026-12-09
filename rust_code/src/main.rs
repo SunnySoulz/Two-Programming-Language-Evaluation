@@ -10,7 +10,7 @@
 * Resources: https://rust-lang.org/
 *
 * Total uncommmented lines: 112
-* File size: 7.27kb
+* File size: 7.9 Kb
 */
 
 //Packages Required to run
@@ -84,6 +84,7 @@ fn stat_lines(stats:[f64;6], mut output:File) -> Result<(), Box<dyn std::error::
  * 0-min, 1-max, 2-mean, 3-median, 4-mode, 5-standard deviation
  */
 fn compute_stats(array:[f64;100000])->[f64;6]{
+    //Save each statistical value
     let min = min(array);
     let max = max(array);
     let mean = mean(array);
@@ -187,16 +188,22 @@ fn mode(array:[f64;100000])-> f64{
  * Case 4: Odd length greater than 1, returns the exact middle value of the array
  */
 fn median(array:[f64;100000]) -> f64{
-    let length: i64 = (array.len()/2) as i64;
-     if length == 0{0.0}
-     else if length == 1 {array[1]}
-      else if length % 2 == 0 {
-        let index1 = (length - 1) as usize;
-        let index2:usize = (length) as usize;
+    //create value to find midpoint of array
+    let midpoint: i64 = (array.len()/2) as i64;
+    //If empty array, return 0
+     if midpoint == 0{0.0}
+     //Array is only one value, return value
+     else if midpoint == 1 {array[1]}
+     //Array is even number of values
+      else if midpoint % 2 == 0 {
+        //Find midpoint 1 and 2, find mean
+        let index1 = (midpoint - 1) as usize;
+        let index2:usize = (midpoint) as usize;
         (array[index1] + array[index2]) / 2.0
       }
+      //If array has a singular midpoint
       else{
-        let index:usize = (length) as usize;
+        let index:usize = (midpoint) as usize;
         array[index]
       }
 }
@@ -210,31 +217,40 @@ fn max(array:[f64;100000]) -> f64{array[array.len()-1]}
 
 /**
  * Min function
- * returns smallest number in sorted array
+ * Returns smallest number in sorted array
  */
 fn min(array:[f64;100000])-> f64{array[0]}
 
 /**
  * Mean function
- * returns the mean average of the input array
+ * Returns the mean average of the input array
  */
 fn mean(array:[f64;100000]) -> f64{
+    //Value to store sum
     let mut sum:f64 = 0.0;
+    //Add each value in array
     for i in array{sum += i;}
+    //Divide sum by length of array
     sum / array.len() as f64
 }
 
 /**
  * Standard Deviation function
- * returns the standard deviation of the function
+ * Returns the standard deviation of the function
  */
 fn standard_deviation(array:[f64;100000]) -> f64{
+    //Create a value to store the mean
     let mean_value:f64 = mean(array);
+    //Create array of all the differences from median squared
     let mut sums_squared:[f64;100000] = [0.0;100000];
     for i in 0..array.len(){
         let value = array[i] as f64;
         sums_squared[i] = (value - mean_value)*(value-mean_value);
     }
+
+    //find mean of sums squared
     let variance = mean(sums_squared);
+
+    //Find square root of mean of sums squared
     variance.sqrt()
 }
