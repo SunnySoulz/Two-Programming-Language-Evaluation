@@ -177,10 +177,11 @@ def main
     file.puts(format("computation time (sort + statistics): %.3f ms", (t1 - t0) * 1000.0))
   end
 
-  #Kept for easy of reading, but not neccecary
-  puts "read #{values.length} integers from #{input_path}"
-  #puts sorted
+  #Kept for Apendex   the command, the timing output, the six statistics it printed, and the first and last ten sorted values — not all hundred thousand)
+  puts format("computation time (sort + statistics): %.3f ms", (t1 - t0) * 1000.0) 
+  #puts "read #{values.length} integers from #{input_path}"
   puts stat_lines(stats)
-  puts format("computation time (sort + statistics): %.3f ms", (t1 - t0) * 1000.0)
+  puts sorted.first(10)
+  puts sorted.last(10)
 end
 main

@@ -100005,4 +100005,4 @@ mean: 10005.1521
 median: 10003.5000
 mode: 7777
 standard deviation: 8636.7547
-computation time (sort + statistics): 245.735 ms
+computation time (sort + statistics): 246.762 ms
